@@ -1,9 +1,10 @@
 import {
   ClipboardListIcon,
   EyeIcon,
-  GaugeIcon,
   HomeIcon,
+  LogInIcon,
   MoonIcon,
+  SearchIcon,
   SunIcon,
   TrophyIcon,
 } from "lucide-react";
@@ -24,8 +25,9 @@ import { cn } from "@/lib/utils";
 const navItems = [
   { label: "Home", to: "/", icon: HomeIcon, end: true },
   { label: "Drafts", to: "/drafts", icon: ClipboardListIcon },
+  { label: "Teams", to: "/teams", icon: SearchIcon },
   { label: "Demo", to: "/demo", icon: EyeIcon },
-  { label: "Admin", to: "/admin", icon: GaugeIcon },
+  { label: "Login", to: "/login", icon: LogInIcon },
 ];
 
 export function RootLayout() {
@@ -41,7 +43,7 @@ export function RootLayout() {
             </div>
             <div>
               <p className="text-sm font-semibold">FRC Fantasy Drafting</p>
-              <p className="text-xs text-muted-foreground">League and draft shells</p>
+              <p className="text-xs text-muted-foreground">Michigan demo league</p>
             </div>
           </NavLink>
 

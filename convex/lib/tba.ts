@@ -8,10 +8,12 @@ declare const process: {
 };
 
 export const TBA_ENV_AUTH_KEY = "TBA_AUTH_KEY";
+export const TBA_ENV_AUTH_KEY_ALIAS = "TBA_API";
 export const TBA_API_BASE_URL = DEFAULT_TBA_BASE_URL;
 
 export const tbaEndpoint = {
   status: () => "/status",
+  teamsPage: (year: number, pageNumber: number) => `/teams/${year}/${pageNumber}`,
   team: (teamKey: string) => `/team/${pathSegment(teamKey)}`,
   teamEvents: (teamKey: string, year: number) =>
     `/team/${pathSegment(teamKey)}/events/${year}`,
@@ -203,14 +205,15 @@ export async function fetchTba<T>({
   authKey,
   baseUrl = DEFAULT_TBA_BASE_URL,
 }: TbaRequestOptions): Promise<TbaFetchResult<T>> {
-  const resolvedAuthKey = authKey ?? process.env[TBA_ENV_AUTH_KEY];
+  const resolvedAuthKey =
+    authKey ?? process.env[TBA_ENV_AUTH_KEY_ALIAS] ?? process.env[TBA_ENV_AUTH_KEY];
   const url = tbaUrl(endpoint, baseUrl);
 
   if (!resolvedAuthKey) {
     return {
       type: "error",
       code: "missingAuthKey",
-      message: `Missing Convex environment variable ${TBA_ENV_AUTH_KEY}.`,
+      message: `Missing Convex environment variable ${TBA_ENV_AUTH_KEY_ALIAS} or ${TBA_ENV_AUTH_KEY}.`,
       etag: null,
       statusCode: null,
       url,

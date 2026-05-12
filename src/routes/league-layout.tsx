@@ -11,6 +11,7 @@ import { NavLink, Outlet, useParams } from "react-router";
 
 import { PageHeader } from "@/components/app/route-shell";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useDemoAdminStore } from "@/stores/use-demo-admin-store";
 import { cn } from "@/lib/utils";
 
 const leagueTabs = [
@@ -24,14 +25,18 @@ const leagueTabs = [
 ];
 
 export function LeagueLayout() {
-  const { leagueId = "league" } = useParams();
+  const { leagueId = "fim-kettering-demo" } = useParams();
+  const settings = useDemoAdminStore((state) => state.settings);
+  const currentRole = useDemoAdminStore((state) => state.currentRole);
+  const canEdit = currentRole === "system_admin" || currentRole === "commissioner";
+  const visibleTabs = leagueTabs.filter((tab) => tab.path !== "settings" || canEdit);
 
   return (
     <div className="space-y-8">
       <PageHeader
         eyebrow="League workspace"
-        title="League command center"
-        description={`Placeholder layout for ${leagueId}. Tabs reserve the league surfaces without fetching league data yet.`}
+        title={settings.leagueName}
+        description={`${settings.eventName} (${leagueId}) · ${settings.location} · draft ${settings.draftStatus.toLowerCase()}`}
         icon={TrophyIcon}
       />
 
@@ -40,7 +45,7 @@ export function LeagueLayout() {
           variant="line"
           className="w-full justify-start overflow-x-auto rounded-none border-b p-0"
         >
-          {leagueTabs.map((tab) => (
+          {visibleTabs.map((tab) => (
             <TabsTrigger
               key={tab.label}
               value={tab.path || "overview"}

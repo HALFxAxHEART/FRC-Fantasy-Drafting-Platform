@@ -286,6 +286,7 @@ export default defineSchema({
     lastModified: v.optional(v.string()),
     lastStatus: v.number(),
     lastFetchedAt: v.number(),
+    payload: v.optional(v.any()),
     updatedAt: v.number(),
   }).index("by_endpoint", ["endpoint"]),
 

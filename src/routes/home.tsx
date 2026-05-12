@@ -13,9 +13,9 @@ import {
   MetricTile,
   PageHeader,
   Panel,
-  PlaceholderList,
 } from "@/components/app/route-shell";
 import { Button } from "@/components/ui/button";
+import { michiganDemoEvent } from "@/data/michigan-demo";
 
 const homeFeatures = [
   {
@@ -50,12 +50,12 @@ export function HomePage() {
       <PageHeader
         eyebrow="FRC Fantasy Drafting"
         title="Draft robots, follow events, and run leagues in one focused workspace."
-        description="This frontend shell maps the public, league, draft, rules, spectator, and admin surfaces for the platform. Data hooks can be attached later without reshaping the route experience."
+        description={`Explore a temporary ${michiganDemoEvent.shortName} league with managers, teams, a draft board, trade block, activity, and rules while Convex/TBA live data is being wired.`}
         icon={TrophyIcon}
         actions={
           <>
-            <Button render={<Link to="/drafts" />}>
-              Browse drafts
+            <Button render={<Link to="/leagues/fim-kettering-demo" />}>
+              Open demo league
               <ArrowRightIcon data-icon="inline-end" />
             </Button>
             <Button variant="outline" render={<Link to="/demo" />}>
@@ -68,29 +68,39 @@ export function HomePage() {
       <div className="grid gap-3 md:grid-cols-3">
         <MetricTile
           label="Season"
-          value="2026"
-          detail="Placeholder event cycle"
+          value={String(michiganDemoEvent.seasonYear)}
+          detail={michiganDemoEvent.shortName}
           icon={CalendarDaysIcon}
         />
         <MetricTile
           label="Draft modes"
-          value="Live + async"
-          detail="Room shells prepared"
+          value="Snake"
+          detail="4 manager demo"
           icon={ListChecksIcon}
         />
         <MetricTile
           label="Access"
-          value="Public, league, admin"
-          detail="Route surfaces separated"
+          value="Demo"
+          detail="No login required"
           icon={ShieldCheckIcon}
         />
       </div>
 
       <Panel
         title="Product surface"
-        description="Static placeholders for the workflows the spec calls out."
+        description={`${michiganDemoEvent.name} in ${michiganDemoEvent.location}.`}
       >
-        <PlaceholderList items={homeFeatures} />
+        <div className="grid gap-3 md:grid-cols-2">
+          {homeFeatures.map((feature) => (
+            <div key={feature.title} className="rounded-lg border bg-card p-4">
+              <feature.icon className="mb-3 size-5 text-muted-foreground" />
+              <h3 className="font-medium">{feature.title}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {feature.description}
+              </p>
+            </div>
+          ))}
+        </div>
       </Panel>
     </div>
   );

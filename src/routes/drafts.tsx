@@ -13,9 +13,9 @@ import {
   MetricTile,
   PageHeader,
   Panel,
-  PlaceholderList,
 } from "@/components/app/route-shell";
 import { Button } from "@/components/ui/button";
+import { useDemoAdminStore } from "@/stores/use-demo-admin-store";
 
 const draftListSections = [
   {
@@ -27,7 +27,7 @@ const draftListSections = [
   {
     title: "Upcoming drafts",
     description:
-      "Scheduled draft cards for event leagues waiting on participants or organizer launch.",
+      "Scheduled draft cards for event leagues with participant and organizer status.",
     icon: CalendarClockIcon,
   },
   {
@@ -39,18 +39,22 @@ const draftListSections = [
   {
     title: "Search",
     description:
-      "Name and event search shell for finding public leagues or returning to private ones.",
+      "Name and event search for finding public leagues or returning to private ones.",
     icon: SearchIcon,
   },
 ];
 
 export function DraftsPage() {
+  const settings = useDemoAdminStore((state) => state.settings);
+  const managers = useDemoAdminStore((state) => state.managers);
+  const teams = useDemoAdminStore((state) => state.teams);
+
   return (
     <div className="space-y-10">
       <PageHeader
         eyebrow="All drafts"
         title="Find leagues, active drafts, and event rooms."
-        description="This route is the public and signed-in entry point for draft discovery. It keeps list, filter, and create actions ready for real data."
+        description="The temporary directory is seeded with a Michigan event demo so navigation works before live Convex league creation is enabled."
         icon={TrophyIcon}
         actions={
           <>
@@ -68,29 +72,64 @@ export function DraftsPage() {
       <div className="grid gap-3 md:grid-cols-3">
         <MetricTile
           label="Open leagues"
-          value="12"
-          detail="Static discovery count"
+          value="1"
+          detail={settings.eventKey}
           icon={UsersIcon}
         />
         <MetricTile
           label="Drafting now"
-          value="4"
-          detail="Placeholder live status"
+          value="1"
+          detail={settings.draftStatus}
           icon={ClipboardListIcon}
         />
         <MetricTile
           label="Upcoming"
-          value="8"
-          detail="Scheduled placeholders"
+          value={String(teams.length)}
+          detail="Teams loaded"
           icon={CalendarClockIcon}
         />
       </div>
 
       <Panel
-        title="Draft directory shells"
-        description="Static zones for the eventual searchable draft list."
+        title="Draft directory"
+        description="A usable temporary league card for the Michigan demo."
       >
-        <PlaceholderList items={draftListSections} />
+        <div className="rounded-lg border bg-card p-5">
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <div>
+              <p className="text-sm font-medium text-muted-foreground">
+                {settings.eventKey}
+              </p>
+              <h2 className="text-xl font-semibold">{settings.eventName}</h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {managers.length} managers, {teams.length} drafted teams,
+                {settings.draftStatus.toLowerCase()} snake draft, district scoring.
+              </p>
+            </div>
+            <div className="flex gap-2">
+              <Button variant="outline" render={<Link to="/demo" />}>
+                Spectate
+              </Button>
+              <Button render={<Link to="/leagues/fim-kettering-demo" />}>
+                Open league
+              </Button>
+            </div>
+          </div>
+        </div>
+      </Panel>
+
+      <Panel title="Directory tools" description="Search and filter surfaces for the demo directory.">
+        <div className="grid gap-3 md:grid-cols-2">
+          {draftListSections.map((section) => (
+            <div key={section.title} className="rounded-lg border bg-card p-4">
+              <section.icon className="mb-3 size-5 text-muted-foreground" />
+              <h3 className="font-medium">{section.title}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {section.description}
+              </p>
+            </div>
+          ))}
+        </div>
       </Panel>
     </div>
   );

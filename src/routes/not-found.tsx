@@ -10,7 +10,7 @@ export function NotFoundPage() {
       <PageHeader
         eyebrow="404"
         title="That draft room is not on the board."
-        description="The route shell could not match the page you requested. Return home or browse the draft directory."
+        description="Return home, browse drafts, or open the Michigan demo league."
         icon={SearchXIcon}
         actions={
           <>
@@ -27,8 +27,7 @@ export function NotFoundPage() {
 
       <div className="rounded-lg border bg-card p-6">
         <p className="text-sm text-muted-foreground">
-          This placeholder is ready to be installed as the catch-all route once
-          the app router is integrated.
+          The current route does not match an available page.
         </p>
       </div>
     </div>
